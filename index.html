@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Viswa Deepthi T | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+:root{--paper:#fbf8ef;--sheet:#fffdf7;--ink:#1d2b4f;--soft:#566080;--rule:#c9d8ea;--red:#c8452f;--mark:#ffe27a}
+[data-theme="dark"]{--paper:#17251f;--sheet:#1f322a;--ink:#f0eee2;--soft:#b9c6bc;--rule:#2d453a;--red:#ff9a85;--mark:#6d5a12}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font:16px/1.75 'Atkinson Hyperlegible',Verdana,sans-serif;color:var(--ink);background:var(--paper) repeating-linear-gradient(transparent 0 27px,var(--rule) 27px 28px)}
+a{color:inherit}
+.container{width:min(1040px,100% - 40px);margin-inline:auto;position:relative}
+h1,h2,h3,.logo{font-family:Caveat,cursive;line-height:1.15}
+h1{font-size:clamp(2.8rem,7vw,4.6rem)}h3{font-size:1.65rem}
+header{position:sticky;top:0;z-index:9;background:var(--paper);border-bottom:3px double var(--red)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:.7rem 0}
+.logo{font-size:2rem;text-decoration:none}.logo span{color:var(--red)}
+.nav-links{display:flex;gap:1.3rem;list-style:none}.nav-links a{text-decoration:none}
+.nav-links a:hover{background:linear-gradient(transparent 55%,var(--mark) 55%)}
+.nav-actions{display:flex;gap:.5rem}
+.icon-btn{background:none;border:2px solid var(--ink);color:var(--ink);border-radius:50%;width:38px;height:38px;cursor:pointer}
+.menu-toggle{display:none}
+section{padding:3.5rem 0}
+.hero-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:3rem;align-items:center}
+.hero-badge,.section-tag,.project-date,.date-badge{font-family:Caveat,cursive;color:var(--red);font-size:1.3rem}
+.hero-subtitle{margin:1rem 0;max-width:34rem}.hero-subtitle strong{background:linear-gradient(transparent 55%,var(--mark) 55%)}
+.cta-group,.interest-pills,.skill-tags,.filter-bar,.project-tech,.contact-links{display:flex;flex-wrap:wrap;gap:.6rem}
+.interest-pills{margin-top:1.4rem}
+.btn,.filter-btn{font:inherit;font-weight:700;display:inline-block;text-decoration:none;color:var(--ink);background:var(--sheet);border:2px solid var(--ink);border-radius:255px 15px 225px 15px/15px 225px 15px 255px;padding:.45rem 1.2rem;cursor:pointer;transition:transform .2s}
+.btn:hover,.filter-btn:hover{transform:rotate(-2deg)}
+.btn-primary,.filter-btn.active{background:var(--ink);color:var(--paper)}
+.pill,.tag,.tech-chip{font-size:.85rem;padding:0 .5rem;background:var(--mark);transform:rotate(-1deg)}
+.hero-card,.card,.contact-box{background:var(--sheet);border:1px solid var(--rule);box-shadow:4px 5px 0 rgba(0,0,0,.12);padding:1.5rem}
+.hero-card{transform:rotate(2deg);position:relative}
+.hero-card::before,.portrait::before{content:"";position:absolute;top:-12px;left:50%;translate:-50%;width:90px;height:24px;background:rgba(232,196,106,.65);rotate:-3deg;z-index:2}
+.portrait{position:relative;background:#fff;padding:10px;border:1px solid var(--rule);box-shadow:3px 4px 10px rgba(0,0,0,.18)}
+.portrait img{display:block;width:100%;height:auto}
+.my-photo{margin-bottom:1rem}.my-photo img{aspect-ratio:3/4;object-fit:cover;object-position:center 60%}
+.stat-row,.meta-row{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.stat-row{border-bottom:1px dashed var(--soft);padding:.35rem 0}
+.section-header{margin-bottom:1.6rem}.section-title{font-size:2.8rem}
+.grid-2,.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1.6rem;align-items:start}
+.muted{color:var(--soft)}.timeline-item{border-left:3px solid var(--red);padding-left:.9rem;margin-bottom:1rem}
+.skill-group h3{margin-bottom:.6rem}.bullet-list{padding:.8rem 0 0 1.2rem}
+.filter-bar{margin-bottom:2rem}
+#projects .grid-3{grid-template-columns:1fr;gap:2.5rem}
+.project-card{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:auto 1fr;gap:.8rem 2rem}
+.project-card .portrait{grid-row:span 2;align-self:center}
+.project-card:nth-child(even){grid-template-columns:1fr 1.1fr}.project-card:nth-child(even) .portrait{grid-column:2;grid-row:1/span 2}
+.project-card:nth-child(even) .project-top{grid-column:1;grid-row:1}.project-card:nth-child(even) .project-tech{grid-column:1;grid-row:2}
+.project-top p{margin-top:.6rem}.project-tech{align-content:start}
+.project-card img[src$="movie.jpg"]{max-height:480px;width:auto;margin-inline:auto}
+.project-card.hidden{display:none}
+.list-card ul{list-style:none}.list-card li{display:flex;gap:.6rem;margin-bottom:.8rem}
+.list-card .cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:1.4rem}
+.cert-grid li{flex-direction:column;font-size:.85rem;line-height:1.5}.cert-grid img{cursor:zoom-in}
+.check-dot{color:var(--red)}
+.contact-box{display:grid;gap:1rem}
+.letter{margin-top:2rem;background:var(--sheet);border:10px solid;border-image:repeating-linear-gradient(45deg,#c8452f 0 14px,#fff 14px 24px,#2d5aa8 24px 38px,#fff 38px 48px) 10;padding:2rem;font-size:1.1rem;line-height:2.8}
+.letter h3{font-size:2.2rem}
+.letter input,.letter select,.letter textarea{font:700 1.4rem Caveat,cursive;color:var(--ink);background:transparent;border:0;border-bottom:2px dashed var(--red);max-width:100%;padding:0 .3rem}
+.letter option{background:var(--sheet)}
+.letter textarea{display:block;width:100%;line-height:28px;background:repeating-linear-gradient(transparent 0 27px,var(--rule) 27px 28px);resize:vertical}
+.letter :focus-visible{outline:3px solid var(--mark)}
+.stamp{float:right;margin-top:1rem;font:700 1.5rem Caveat,cursive;color:var(--red);background:none;border:3px double var(--red);border-radius:50%;width:110px;height:110px;rotate:-12deg;cursor:pointer;transition:scale .15s}
+.stamp:hover{scale:1.08}.stamp:active{scale:.9}
+.letter.sent{animation:send .8s ease}
+@keyframes send{45%{transform:translateX(30px) rotate(3deg) scale(.95)}}
+.letter::after{content:"";display:block;clear:both}
+footer{text-align:center;padding:2rem 0}
+@keyframes rise{from{opacity:0;translate:0 18px}}
+.reveal{opacity:0}.reveal.show,.project-card.pop{opacity:1;animation:rise .6s ease both}
+@media(max-width:820px){.hero-grid,.project-card,.project-card:nth-child(even){grid-template-columns:minmax(0,1fr)}
+.project-card .portrait,.project-card:nth-child(even) .portrait,.project-card:nth-child(even) .project-top,.project-card:nth-child(even) .project-tech{grid-column:1;grid-row:auto}
+.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--sheet);padding:1rem}.nav-links.open{display:flex}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1}}
+</style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="container nav">
+      <a href="#top" class="logo">Viswa<span>Deepthi</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#credentials">Credentials</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">
+          🌙
+        </button>
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge">B.E. Computer Science (2023 – 2027)</div>
+        <h1>Hi, I'm Viswa Deepthi T.</h1>
+        <p class="hero-subtitle">
+          A Computer Science student passionate about <strong>UI/UX Design</strong>, <strong>Cloud Computing</strong>, <strong>Web Development</strong>, and <strong>Machine Learning</strong>—turning creative and analytical thinking into practical, user-friendly software solutions.
+        </p>
+
+        <div class="cta-group">
+          <a href="#projects" class="btn btn-primary">Explore Projects</a>
+          <a href="https://github.com/Viswadeepthi" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+          <a href="https://www.linkedin.com/in/viswa-deepthi-t-7a9077293/" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
+        </div>
+
+        <div class="interest-pills">
+          <span class="pill">Cloud Computing</span>
+          <span class="pill">UI/UX Design</span>
+          <span class="pill">Web Development</span>
+          <span class="pill">Software Development</span>
+          <span class="pill">Database Management</span>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="portrait my-photo">
+          <img src="images/profile.jpg" alt="Viswa Deepthi T" />
+        </div>
+        <h3>Profile Snapshot</h3>
+        <div class="quick-stats">
+          <div class="stat-row">
+            <span>College</span>
+            <strong>MCET, Pollachi</strong>
+          </div>
+          <div class="stat-row">
+            <span>Current CGPA</span>
+            <strong>8.1 (till 6th Sem)</strong>
+          </div>
+          <div class="stat-row">
+            <span>Internship</span>
+            <strong>UI/UX Design</strong>
+          </div>
+          <div class="stat-row">
+            <span>Location</span>
+            <strong>Tamil Nadu, India</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About & Education -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Background</span>
+        <h2 class="section-title">About & Education</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-bottom: 0.75rem;">Career Objective</h3>
+          <p class="muted">
+            Computer Science student with a keen interest in technology, Machine Learning, software development, cloud computing, and problem-solving. Passionate about learning emerging technologies and applying creative and analytical thinking to practical projects.
+          </p>
+          <p class="muted" style="margin-top: 0.85rem;">
+            Currently seeking opportunities to gain industry experience, contribute to meaningful engineering and design projects, and continuously grow my professional skill set.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom: 1rem;">Education</h3>
+          <div class="timeline-item">
+            <div class="meta-row">
+              <strong>B.E. in Computer Science</strong>
+              <span class="date-badge">2023 – 2027</span>
+            </div>
+            <p class="muted">Dr. Mahalingam College of Engineering and Technology, Anna University, Pollachi</p>
+            <p style="font-size: 0.88rem; font-weight: 600; margin-top: 0.25rem;">CGPA: 8.1 till 6th semester</p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="meta-row">
+              <strong>HSC (Higher Secondary)</strong>
+              <span class="date-badge">2022 – 2023</span>
+            </div>
+            <p class="muted">Ponnu Matriculation Higher Secondary School, Dharapuram • <strong>84%</strong></p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="meta-row">
+              <strong>SSLC</strong>
+              <span class="date-badge">2020 – 2021</span>
+            </div>
+            <p class="muted">Ponnu Matriculation Higher Secondary School, Dharapuram</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Capabilities</span>
+        <h2 class="section-title">Technical & Soft Skills</h2>
+      </div>
+
+      <div class="grid-3">
+        <div class="card skill-group">
+          <h3> Cloud & AI/NLP</h3>
+          <div class="skill-tags">
+            <span class="tag">Cloud Computing</span>
+            <span class="tag">AWS Fundamentals</span>
+            <span class="tag">Amazon EC2</span>
+            <span class="tag">Amazon S3</span>
+            <span class="tag">Natural Language Processing</span>
+            <span class="tag">RAG</span>
+          </div>
+        </div>
+
+        <div class="card skill-group">
+          <h3>🎨 UI/UX & Frontend</h3>
+          <div class="skill-tags">
+            <span class="tag">Figma</span>
+            <span class="tag">Canva</span>
+            <span class="tag">Wireframing</span>
+            <span class="tag">Prototyping</span>
+            <span class="tag">Responsive Design</span>
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+          </div>
+        </div>
+
+        <div class="card skill-group">
+          <h3>💻 Programming, DB & Tools</h3>
+          <div class="skill-tags">
+            <span class="tag">Python</span>
+            <span class="tag">Java</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">MongoDB</span>
+            <span class="tag">Git & GitHub</span>
+            <span class="tag">Android Studio</span>
+            <span class="tag">Firebase</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 1.5rem;">
+        <h3 style="font-size: 1rem; margin-bottom: 0.85rem;">🤝 Soft Skills</h3>
+        <div class="skill-tags">
+          <span class="tag">Communication</span>
+          <span class="tag">Problem Solving</span>
+          <span class="tag">Analytical Thinking</span>
+          <span class="tag">Team Collaboration</span>
+          <span class="tag">Adaptability</span>
+          <span class="tag">Time Management</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Industry Exposure</span>
+        <h2 class="section-title">Experience</h2>
+      </div>
+
+      <div class="card">
+        <div class="meta-row">
+          <div>
+            <h3>UI/UX Design Intern — Jupyter Talent Solutions</h3>
+            <p class="muted">Coimbatore, India</p>
+          </div>
+          <span class="date-badge">11 Jun 2025 – 27 Jun 2025</span>
+        </div>
+        <ul class="bullet-list">
+          <li>Designed intuitive wireframes and interactive prototypes using Figma for client-facing web platforms.</li>
+          <li>Created user interface layouts focused on usability, clear navigation, and overall user experience.</li>
+          <li>Collaborated closely with developers to translate design concepts into functional interfaces.</li>
+          <li>Applied responsive design principles to improve usability across multiple device sizes.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Work</span>
+        <h2 class="section-title">Projects</h2>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="uiux">UI/UX Design</button>
+        <button class="filter-btn" data-filter="web-python">Web & Python</button>
+        <button class="filter-btn" data-filter="ml-iot">ML & IoT</button>
+      </div>
+
+      <div class="grid-3">
+        <!-- Project 1 -->
+        <article class="card project-card" data-category="uiux">
+          <div class="portrait">
+            <img src="images/movie.jpg" alt="Movie Ticket Booking App" />
+          </div>
+          <div class="project-top">
+            <span class="project-date">August 2026</span>
+            <h3>Movie Ticket Booking App</h3>
+            <p><a class="btn btn-primary" href="https://www.figma.com/proto/igN0bw0VxxmGjGZ5DGWWbS/CineBook-%E2%80%94-Movie-Ticket-Booking-App?node-id=2018-4&starting-point-node-id=2018%3A4&t=55dqX2hTtPQ7JFAw-1" target="_blank" rel="noopener">View Figma Design</a></p>
+            <p class="muted">
+              Designed a user-friendly booking experience in Figma with interactive prototypes covering movie selection, showtimes, seat selection, and booking confirmation, focusing on visual hierarchy and seamless navigation.
+            </p>
+          </div>
+          <div class="project-tech">
+            <span class="tech-chip">Figma</span>
+            <span class="tech-chip">UI/UX</span>
+            <span class="tech-chip">Prototyping</span>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="card project-card" data-category="web-python">
+          <div class="portrait">
+            <img src="images/product.jpg" alt="Product Management System" />
+          </div>
+          <div class="project-top">
+            <span class="project-date">June 2026</span>
+            <h3>Product Management System</h3>
+            <p class="muted">
+              Built a Python-based inventory management application supporting add, view, update, delete, and search operations, with structured data handling via Python dictionaries and input validation.
+            </p>
+          </div>
+          <div class="project-tech">
+            <span class="tech-chip">Python</span>
+            <span class="tech-chip">Data Structures</span>
+            <span class="tech-chip">CRUD</span>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="card project-card" data-category="web-python">
+          <div class="portrait">
+            <img src="images/game.jpg" alt="Rock, Paper, Scissors Web Game" />
+          </div>
+          <div class="project-top">
+            <span class="project-date">June 2025</span>
+            <h3>Rock, Paper, Scissors Web Game</h3>
+            <p class="muted">
+              Developed an interactive browser game featuring a responsive UI, score tracking, smooth animations, and voice-based interaction for an engaging user experience.
+            </p>
+          </div>
+          <div class="project-tech">
+            <span class="tech-chip">HTML</span>
+            <span class="tech-chip">CSS</span>
+            <span class="tech-chip">JavaScript</span>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="card project-card" data-category="ml-iot">
+          <div class="portrait">
+            <img src="images/prediction.jpg" alt="Intelligent Prediction System" />
+          </div>
+          <div class="project-top">
+            <span class="project-date">June 2025</span>
+            <h3>Intelligent Prediction System</h3>
+            <p class="muted">
+              Created a machine learning model using Python and scikit-learn with the Random Forest algorithm, including data preprocessing, feature selection, and model evaluation to boost prediction accuracy.
+            </p>
+          </div>
+          <div class="project-tech">
+            <span class="tech-chip">Python</span>
+            <span class="tech-chip">scikit-learn</span>
+            <span class="tech-chip">Random Forest</span>
+          </div>
+        </article>
+
+        <!-- Project 5 -->
+        <article class="card project-card" data-category="ml-iot">
+          <div class="portrait">
+            <img src="images/clap.jpg" alt="Clap Switch – IoT System" />
+          </div>
+          <div class="project-top">
+            <span class="project-date">April 2025</span>
+            <h3>Clap Switch – IoT System</h3>
+            <p class="muted">
+              Engineered an IoT-based device control system using sound sensors and relay modules, implementing hardware-level communication to monitor and control connected appliances.
+            </p>
+          </div>
+          <div class="project-tech">
+            <span class="tech-chip">IoT</span>
+            <span class="tech-chip">Sensors</span>
+            <span class="tech-chip">Relay Modules</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications & Achievements -->
+  <section id="credentials">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Credentials</span>
+        <h2 class="section-title">Certifications & Achievements</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card list-card">
+          <h3 style="margin-bottom: 1.1rem;">Certifications</h3>
+          <ul class="cert-grid">
+            <li>
+              <div class="portrait">
+                <img src="images/cyber.jpg" alt="Cyber Security Fundamentals certificate" />
+              </div>
+              <span><strong>Cyber Security Fundamentals</strong> — Cisco Networking Academy</span>
+            </li>
+            <li>
+              <div class="portrait">
+                <img src="images/python.jpg" alt="Python Programming certificate" />
+              </div>
+              <span><strong>Python Programming</strong> — Infosys SpringBoard</span>
+            </li>
+            <li>
+              <div class="portrait">
+                <img src="images/mongodb.jpg" alt="Introductory Level MongoDB Credential certificate" />
+              </div>
+              <span><strong>Introductory Level MongoDB Credential</strong> — MongoDB University</span>
+            </li>
+            <li>
+              <div class="portrait">
+                <img src="images/leadership.jpg" alt="Leadership and Team Effectiveness certificate" />
+              </div>
+              <span><strong>Leadership and Team Effectiveness</strong> — NPTEL</span>
+            </li>
+            <li>
+              <div class="portrait">
+                <img src="images/environment.jpg" alt="Environmental Impact Assessment certificate" />
+              </div>
+              <span><strong>Environmental Impact Assessment</strong> — NPTEL</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card list-card">
+          <h3 style="margin-bottom: 1.1rem;">Achievements</h3>
+          <ul>
+            <li><span class="check-dot">★</span><span>Completed <strong>TCS iON National Qualifier Test (NQT) - IT</strong> (July 2026).</span></li>
+            <li><span class="check-dot">★</span><span>Participated in the <strong>Technical Workshop on Fundamentals of Networking</strong> conducted by KPR Institution.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <div>
+          <span class="section-tag">Get in Touch</span>
+          <h2 class="section-title">Let's Connect</h2>
+          <p class="muted" style="margin-top: 0.4rem;">
+            Open to internships, entry-level roles, and collaborative projects.
+          </p>
+          <p style="margin-top: 0.75rem; font-size: 0.94rem;">
+            <strong>Email:</strong> deepthithangaraj814@gmail.com &nbsp;|&nbsp;
+            <strong>Phone:</strong> +91 9360093243
+          </p>
+        </div>
+
+        <div class="contact-links">
+          <button class="btn btn-primary" id="copyEmailBtn">Copy Email</button>
+          <a href="mailto:deepthithangaraj814@gmail.com" class="btn btn-outline">Send Email</a>
+          <a href="https://www.linkedin.com/in/viswa-deepthi-t-7a9077293/" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
+          <a href="https://github.com/Viswadeepthi" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+        </div>
+      </div>
+      <form class="letter" id="contactForm">
+        <h3>Dear Deepthi,</h3>
+        <p>My name is <input name="name" aria-label="Your name" placeholder="your name" autocomplete="name" required>
+        and I am writing about
+        <select name="reason" aria-label="Reason"><option>an internship</option><option>a job opening</option><option>a project together</option><option>saying hello</option></select>.</p>
+        <textarea name="message" rows="5" aria-label="Your message" placeholder="Write your message here..." required></textarea>
+        <p>You can reply to me at <input type="email" name="email" aria-label="Your email" placeholder="your email" autocomplete="email" required></p>
+        <button type="submit" class="stamp">Send<br>letter</button>
+        <p class="muted" id="formStatus" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Viswa Deepthi T.
+    </div>
+  </footer>
+
+  <script>
+    // Current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+    const savedTheme = (() => { try { return localStorage.getItem('theme'); } catch { return null; } })() || 'light';
+    html.setAttribute('data-theme', savedTheme);
+    themeToggle.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+
+    themeToggle.addEventListener('click', () => {
+      const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      html.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch {}
+      themeToggle.textContent = next === 'dark' ? '☀️' : '🌙';
+    });
+
+    // Mobile menu
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // Project filter
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+
+        projectCards.forEach(card => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.classList.toggle('hidden', !match);
+        });
+      });
+    });
+
+    // Copy email button
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    copyEmailBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('deepthithangaraj814@gmail.com');
+        const original = copyEmailBtn.textContent;
+        copyEmailBtn.textContent = 'Copied!';
+        setTimeout(() => (copyEmailBtn.textContent = original), 1800);
+      } catch {
+        window.location.href = 'mailto:deepthithangaraj814@gmail.com';
+      }
+    });
+  </script>
+
+  <script>
+    // Contact form: opens the visitor's email app with the message filled in
+    document.getElementById('contactForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const data = new FormData(e.target);
+      const subject = encodeURIComponent(data.get('name') + ' wrote about ' + data.get('reason'));
+      const body = encodeURIComponent(data.get('message') + '\n\nFrom: ' + data.get('name') + ' (' + data.get('email') + ')');
+      window.location.href = `mailto:deepthithangaraj814@gmail.com?subject=${subject}&body=${body}`;
+      e.target.classList.remove('sent'); void e.target.offsetWidth; e.target.classList.add('sent');
+      document.getElementById('formStatus').textContent = 'Press send in your email app to finish.';
+    });
+
+    // Fade cards in as they scroll into view
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('show');
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('section:not(.hero) .card, .section-header, .contact-box, .letter').forEach(el => {
+        el.classList.add('reveal');
+        el.addEventListener('animationend', () => el.classList.remove('reveal', 'show'), { once: true });
+        observer.observe(el);
+      });
+    }
+
+    // Replay a small animation when the project filter changes
+    document.querySelectorAll('.filter-btn').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.project-card').forEach(card => {
+        card.classList.remove('reveal', 'show', 'pop');
+        void card.offsetWidth;
+        card.classList.add('pop');
+      });
+    }));
+  </script>
+<script>
+    // Click a certificate to see it full size
+    document.querySelectorAll('.cert-grid img').forEach(img => img.addEventListener('click', () => window.open(img.src, '_blank')));
+  </script>
+</body>
+</html>
